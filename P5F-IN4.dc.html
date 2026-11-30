@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Celebrate</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FBF8F4">
+<style>html{height:100%;overflow:hidden;background:#FBF8F4;display:flex;align-items:center;justify-content:center}body{flex:none;width:390px;height:var(--h,844px);overflow:hidden;zoom:var(--z,1)}</style>
+<script>(function(){var lw=0;function f(){var w=innerWidth,h=innerHeight;if(w===lw)return;lw=w;var z=w/390,H=h/z;if(H<640){z=h/640;H=640}var r=document.documentElement.style;r.setProperty("--z",z);r.setProperty("--h",Math.floor(H)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){lw=0;setTimeout(f,300)})})();</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#2E1712;text-decoration:none}a:hover{color:#2E1712}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 20px;border-radius:999px;background:#4E2018;color:#ffffff;font-weight:700;font-size:16px;border:0;font-family:inherit;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.btn:hover{color:#ffffff}
+.cd::placeholder{color:#C9BFBB;opacity:1}
+</style>
+</helmet>
+<div style="width: 390px; height: var(--h, 844px); box-sizing: border-box; background: #FFFFFF; color: #2E1712; font-family: 'Rubik', system-ui, sans-serif; position: relative; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 50px; padding: 0 20px; height: 56px; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center"><a href="{{back}}" aria-label="Zurück" style="width: 40px; height: 40px; margin-left: -16px; display: flex; align-items: center; justify-content: center; color: #4E2018"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; color: #2E1712; text-align: center; white-space: nowrap">Code eingeben</h1></div><div style="position: absolute; left: 20px; right: 20px; top: 136px"><input class="cd" type="text" value="{{shown}}" onInput="{{onCode}}" placeholder="··· ···" aria-label="Code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="7" enterkeyhint="go" style="display: block; width: 100%; height: 72px; box-sizing: border-box; padding: 0 18px; border: 0; border-radius: 16px; background: #F2F1F0; font-family: inherit; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: 5px; text-align: center; text-transform: uppercase; color: #2E1712; caret-color: #4E2018; outline: none"></div><a href="P5F-IN3.dc.html" class="btn" aria-disabled="{{off}}" onClick="{{go}}" style="position: absolute; left: 20px; right: 20px; bottom: 34px; opacity: {{op}}">Weiter</a></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  // On the invited person's phone (27 Nov, Hendrik): "Code eingeben" sits on the Sammlungen tab beside "Geteilte Sammlungen" (P5-sammlungen, P5F-SH3), because that is the shared space.
+  // For people who already have the app, or whose link did not open it. Six characters, shown as two groups like on P5F-IN2.
+  // Weiter opens the invite (P5F-IN3). Prototype: a code shown on P5F-IN2 in this session opens that invite, shared or not (scanning on the spot); any other six characters open the newest invite or Mia's demo invite. No wrong-code state yet.
+  __ref() { try { return String(document.referrer || '').split('#')[0].split('?')[0].split('/').pop() || ''; } catch (e) { return ''; } }
+  __j(k) { try { return JSON.parse(window.sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  constructor(props) { super(props); const r = this.__ref(); let b = 'P5-sammlungen.dc.html';
+    // Back returns to the Sammlungen tab it was opened from (owner's, shared state, or the invited person's P5F-IN5), also after a look at the invite (P5F-IN3).
+    try { if (r === 'P5F-SH3.dc.html' || r === 'P5F-IN5.dc.html' || r === 'P5-sammlungen.dc.html') { b = r; window.sessionStorage.setItem('p5fin4b', r); } else if (r === 'P5F-IN3.dc.html') { const s = window.sessionStorage.getItem('p5fin4b'); if (s === 'P5F-SH3.dc.html' || s === 'P5F-IN5.dc.html') b = s; } } catch (e) {}
+    this.state = { code: '', back: b }; }
+  renderVals() {
+    const self = this; const c = this.state.code; const ok = c.length === 6;
+    return {
+      back: this.state.back, shown: c.length > 3 ? c.slice(0, 3) + ' ' + c.slice(3) : c, op: ok ? '1' : '0.35', off: ok ? 'false' : 'true',
+      onCode: function (e) { self.setState({ code: String((e && e.target && e.target.value) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) }); },
+      go: function (e) { const code = self.state.code; if (code.length !== 6) { if (e && e.preventDefault) e.preventDefault(); return; }
+        const list = self.__j('p5finvp'); const all = Array.isArray(list) ? list.filter(function (p) { return p && p.id && p.name; }) : [];
+        const d = self.__j('p5finvc'); if (d && d.id && d.name && d.code && !all.some(function (p) { return p.id === d.id; })) { let cols = d.ctx === 'fam' ? self.__j('p5finv') : [d.col || 'hanne']; if (!Array.isArray(cols) || !cols.length) cols = ['hanne']; all.unshift({ id: d.id, name: d.name, face: d.face || null, cols: cols, code: d.code }); }
+        const hit = all.filter(function (p) { return String(p.code || '').toUpperCase() === code; })[0] || all[all.length - 1] || { id: 'demo', name: 'Mia', cols: ['hanne'], code: 'R6M9TW' };
+        try { window.sessionStorage.setItem('p5fjoin', JSON.stringify(hit)); } catch (x) {} }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Celebrate</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FBF8F4">
+<style>html{height:100%;overflow:hidden;background:#FBF8F4;display:flex;align-items:center;justify-content:center}body{flex:none;width:390px;height:var(--h,844px);overflow:hidden;zoom:var(--z,1)}</style>
+<script>(function(){var lw=0;function f(){var w=innerWidth,h=innerHeight;if(w===lw)return;lw=w;var z=w/390,H=h/z;if(H<640){z=h/640;H=640}var r=document.documentElement.style;r.setProperty("--z",z);r.setProperty("--h",Math.floor(H)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){lw=0;setTimeout(f,300)})})();</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap">
+<style>
+img{filter:saturate(1.1) brightness(1.12) contrast(1.05)}
+body{margin:0;background:#FFFFFF}
+a{color:#2E1712;text-decoration:none}a:hover{color:#2E1712}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex-shrink:0}
+.ph{display:block;width:100%;height:100%;object-fit:cover}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 20px;border-radius:999px;background:#4E2018;color:#ffffff;font-weight:700;font-size:16px;border:0;font-family:inherit;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.btn:hover{color:#ffffff}
+.nsname::placeholder{color:#8C746A;opacity:1}
+.bare{padding:0;margin:0;border:0;background:none;font-family:inherit;color:inherit;cursor:pointer;text-align:left}
+</style>
+</helmet>
+<div style="width: 390px; height: var(--h, 844px); box-sizing: border-box; background: #FFFFFF; color: #2E1712; font-family: 'Rubik', system-ui, sans-serif; position: relative; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; top: 50px; padding: 0 20px; height: 56px; display: grid; grid-template-columns: 60px 1fr 60px; align-items: center"><a href="{{back}}" aria-label="Zurück" style="width: 40px; height: 40px; margin-left: -8px; display: flex; align-items: center; justify-content: center; color: #4E2018"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px; stroke-width: 2.2"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; color: #2E1712; text-align: center; white-space: nowrap">Fotorechte</h1><div style="display: flex; justify-content: flex-end"></div></div><div class="scroll" style="position: absolute; left: 0; right: 0; top: 112px; bottom: 0; overflow-y: auto; padding: 12px 20px 40px; box-sizing: border-box; display: flex; flex-direction: column"><div style="display: {{dHead}}; align-items: flex-end; font-size: 14px; line-height: 19px; font-weight: 500; color: #7A6259; margin-top: 4px"><span style="flex: 1; min-width: 0">Darf Fotos</span><span style="width: 100px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; flex-shrink: 0"><span>dazulegen</span></span><span style="width: 100px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; flex-shrink: 0"><span>herunterladen</span></span></div><div style="display: flex; flex-direction: column; margin-top: 4px"><div style="display: {{r_lukas}}; align-items: center; min-height: 60px"><span style="flex: 1; min-width: 0; min-height: 60px; display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 500; color: #2E1712"><span style="position: relative; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: block; flex-shrink: 0; background: #E2D9D6; box-shadow: 0 0 0 1px #E2D9D6"><img src="img/03d7c0bfa1844716e6aa6b7f0b91ae88.jpg" alt="" class="ph" style="object-position: 51% 42%"></span><span>Lukas</span></span><button type="button" role="switch" aria-checked="{{a_add_lukas}}" aria-label="Lukas darf Fotos dazulegen" onClick="{{t_add_lukas}}" style="width: 100px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer"><span aria-hidden="true" style="position: relative; display: block; width: 50px; height: 30px; border-radius: 15px; background: {{b_add_lukas}}; flex-shrink: 0; transition: background-color 0.16s ease"><span style="position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(46,23,18,0.25); transform: translateX({{x_add_lukas}}); transition: transform 0.16s ease"></span></span></button><button type="button" role="switch" aria-checked="{{a_dl_lukas}}" aria-label="Lukas darf Fotos herunterladen" onClick="{{t_dl_lukas}}" style="width: 100px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer"><span aria-hidden="true" style="position: relative; display: block; width: 50px; height: 30px; border-radius: 15px; background: {{b_dl_lukas}}; flex-shrink: 0; transition: background-color 0.16s ease"><span style="position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(46,23,18,0.25); transform: translateX({{x_dl_lukas}}); transition: transform 0.16s ease"></span></span></button></div><div style="display: {{r_rosi}}; align-items: center; min-height: 60px"><span style="flex: 1; min-width: 0; min-height: 60px; display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 500; color: #2E1712"><span style="position: relative; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: block; flex-shrink: 0; background: #E2D9D6; box-shadow: 0 0 0 1px #E2D9D6"><img src="img/98fccb1d8e37b56ffd1e5d0234735f67.jpg" alt="" style="position: absolute; max-width: none; width: 132.0px; height: 98.6px; left: -67.7px; top: -9.3px; display: block"></span><span>Rosi</span></span><button type="button" role="switch" aria-checked="{{a_add_rosi}}" aria-label="Rosi darf Fotos dazulegen" onClick="{{t_add_rosi}}" style="width: 100px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer"><span aria-hidden="true" style="position: relative; display: block; width: 50px; height: 30px; border-radius: 15px; background: {{b_add_rosi}}; flex-shrink: 0; transition: background-color 0.16s ease"><span style="position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(46,23,18,0.25); transform: translateX({{x_add_rosi}}); transition: transform 0.16s ease"></span></span></button><button type="button" role="switch" aria-checked="{{a_dl_rosi}}" aria-label="Rosi darf Fotos herunterladen" onClick="{{t_dl_rosi}}" style="width: 100px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer"><span aria-hidden="true" style="position: relative; display: block; width: 50px; height: 30px; border-radius: 15px; background: {{b_dl_rosi}}; flex-shrink: 0; transition: background-color 0.16s ease"><span style="position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(46,23,18,0.25); transform: translateX({{x_dl_rosi}}); transition: transform 0.16s ease"></span></span></button></div><div style="display: {{r_karl}}; align-items: center; min-height: 60px"><span style="flex: 1; min-width: 0; min-height: 60px; display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 500; color: #2E1712"><span style="position: relative; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: block; flex-shrink: 0; background: #E2D9D6; box-shadow: 0 0 0 1px #E2D9D6"><img src="img/e221fbd52df325fab75237a15dcebc51.jpg" alt="" style="position: absolute; max-width: none; width: 237.3px; height: auto; left: -117.1px; top: -35.7px; display: block"></span><span>Karl</span></span><button type="button" role="switch" aria-checked="{{a_add_karl}}" aria-label="Karl darf Fotos dazulegen" onClick="{{t_add_karl}}" style="width: 100px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer"><span aria-hidden="true" style="position: relative; display: block; width: 50px; height: 30px; border-radius: 15px; background: {{b_add_karl}}; flex-shrink: 0; transition: background-color 0.16s ease"><span style="position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(46,23,18,0.25); transform: translateX({{x_add_karl}}); transition: transform 0.16s ease"></span></span></button><button type="button" role="switch" aria-checked="{{a_dl_karl}}" aria-label="Karl darf Fotos herunterladen" onClick="{{t_dl_karl}}" style="width: 100px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer"><span aria-hidden="true" style="position: relative; display: block; width: 50px; height: 30px; border-radius: 15px; background: {{b_dl_karl}}; flex-shrink: 0; transition: background-color 0.16s ease"><span style="position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(46,23,18,0.25); transform: translateX({{x_dl_karl}}); transition: transform 0.16s ease"></span></span></button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  // Fotorechte (27 Nov, Hendrik): one screen for all people of a Sammlung, behind "Fotorechte bearbeiten" on P5-SE-altA.
+  // The table is the one Hendrik composed on P5-SE-altA (head "Darf Fotos | dazulegen | herunterladen", face, name, two switches per person), moved here as it was.
+  // Who is in: Hanne = p5fwho (nothing stored: Lukas, Rosi, Karl, as P5F-SH4 and P5F-SH6; p5fshared '0': nobody), p5frosi / p5flukas 'out'; #new: p5fnswho.
+  // Writes p5fadd / p5fdl for Hanne, p5fnsadd / p5fnsdl for a new Sammlung (whole object on every toggle). Back goes to P5-SE-altA (+ #new).
+  __new() { try { return String(window.location.hash || '').indexOf('new') >= 0; } catch (e) { return false; } }
+  __get(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  __j(k, d) { try { const o = JSON.parse(window.sessionStorage.getItem(k) || 'null'); if (o && typeof o === 'object') return Object.assign({}, d, o); } catch (e) {} return d; }
+  __save(k, o) { try { window.sessionStorage.setItem(k, typeof o === 'string' ? o : JSON.stringify(o)); } catch (e) {} }
+  __load() {
+    const isNew = this.__new(); const none = { lukas: false, rosi: false, karl: false }; let who;
+    if (isNew) who = this.__j('p5fnswho', none);
+    else { const sh = this.__get('p5fshared'); who = sh === '0' ? Object.assign({}, none) : this.__j('p5fwho', { lukas: true, rosi: true, karl: true }); // nothing stored = Lukas, Rosi, Karl (as P5F-SH4 and P5F-SH6)
+      if (this.__get('p5frosi') === 'out') who.rosi = false; if (this.__get('p5flukas') === 'out') who.lukas = false; }
+    const k = this.__keys(isNew);
+    return { isNew: isNew, who: who, add: this.__j(k.add, { lukas: true, rosi: true, karl: false }), dl: this.__j(k.dl, { lukas: true, rosi: true, karl: false }) };
+  }
+  // Hanne keeps p5fadd / p5fdl (read by P5F-SH4, P5F-SH6 and the photo views); a new Sammlung has its own keys, so its switches never change Hanne (Codex, 27 Nov).
+  __keys(isNew) { return isNew ? { add: 'p5fnsadd', dl: 'p5fnsdl' } : { add: 'p5fadd', dl: 'p5fdl' }; }
+  constructor(props) { super(props); this.state = this.__load(); }
+  componentDidMount() { const self = this; try { window.addEventListener('pageshow', function () { self.setState(self.__load()); }); } catch (e) {} }
+  renderVals() {
+    const self = this; const st = this.state; const v = { back: 'P5-SE-altA.dc.html' + (st.isNew ? '#new' : '') };
+    ['lukas', 'rosi', 'karl'].forEach(function (p) {
+      v['r_' + p] = st.who[p] === true ? 'flex' : 'none';
+      const keys = self.__keys(st.isNew);
+      [['add', keys.add], ['dl', keys.dl]].forEach(function (g) {
+        const y = !!st[g[0]][p]; const k = g[0] + '_' + p;
+        v['a_' + k] = y ? 'true' : 'false'; v['b_' + k] = y ? '#4E2018' : '#D9D5D2'; v['x_' + k] = y ? '20px' : '0px';
+        v['t_' + k] = function () { const o = self.__j(g[1], { lukas: true, rosi: true, karl: false }); o[p] = !self.state[g[0]][p]; self.__save(g[1], o); const n = {}; n[g[0]] = o; self.setState(n); };
+      });
+    });
+    v.dHead = (st.who.lukas === true || st.who.rosi === true || st.who.karl === true) ? 'flex' : 'none';
+    return v;
+  }
+}
+</script>
+</body>
+</html>

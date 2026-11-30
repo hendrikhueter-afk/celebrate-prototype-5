@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Celebrate</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FBF8F4">
+<style>html{height:100%;overflow:hidden;background:#FBF8F4;display:flex;align-items:center;justify-content:center}body{flex:none;width:390px;height:var(--h,844px);overflow:hidden;zoom:var(--z,1)}</style>
+<script>(function(){var lw=0;function f(){var w=innerWidth,h=innerHeight;if(w===lw)return;lw=w;var z=w/390,H=h/z;if(H<640){z=h/640;H=640}var r=document.documentElement.style;r.setProperty("--z",z);r.setProperty("--h",Math.floor(H)+"px")}f();addEventListener("resize",f);addEventListener("orientationchange",function(){lw=0;setTimeout(f,300)})})();</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap">
+<style>
+img{filter:saturate(1.1) brightness(1.12) contrast(1.05)}
+body{margin:0;background:#FFFFFF}
+a{color:#2E1712;text-decoration:none}a:hover{color:#2E1712}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex-shrink:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 20px;border-radius:999px;background:#4E2018;color:#ffffff;font-weight:700;font-size:16px;border:0;font-family:inherit;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.btn:hover{color:#ffffff}
+.nsname::placeholder{color:#8C746A;opacity:1}
+.bare{padding:0;margin:0;border:0;background:none;font-family:inherit;color:inherit;cursor:pointer;text-align:left}
+.face{display:block;flex-shrink:0;position:relative;overflow:hidden;border-radius:50%;background:#E2D9D6}
+.fc{position:absolute;display:block;pointer-events:none;background-size:cover;background-position:center;filter:saturate(1.1) brightness(1.12) contrast(1.05)}
+</style>
+</helmet>
+<div style="width: 390px; height: var(--h, 844px); box-sizing: border-box; background: #FFFFFF; color: #2E1712; font-family: 'Rubik', system-ui, sans-serif; position: relative; overflow: hidden"><div style="position: absolute; left: 0; right: 0; top: 50px; padding: 0 20px; height: 56px; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center"><a href="{{back}}" aria-label="Zurück" style="width: 40px; height: 40px; margin-left: -16px; display: flex; align-items: center; justify-content: center; color: #4E2018"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block"><path d="M15 5l-7 7 7 7"></path></svg></a><h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; color: #2E1712; text-align: center; white-space: nowrap">Wen lädst du ein?</h1></div><div class="scroll" style="position: absolute; left: 0; right: 0; top: 112px; bottom: 110px; overflow-y: auto; padding: 12px 20px 24px; box-sizing: border-box"><input id="invname" class="nsname" type="text" value="{{name}}" onInput="{{onName}}" placeholder="Name" aria-label="Name" autocomplete="off" spellcheck="false" maxlength="40" enterkeyhint="done" style="display: block; width: 100%; height: 56px; box-sizing: border-box; padding: 0 18px; border: 0; border-radius: 16px; background: #F2F1F0; font-family: inherit; font-size: 17px; line-height: 22px; color: #2E1712; caret-color: #4E2018; outline: none"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 10px; margin-top: 28px"><sc-for list="{{faces}}" as="f" hint-placeholder-count="5"><button type="button" class="bare" aria-pressed="{{f.on}}" aria-label="{{f.aria}}" onClick="{{f.tap}}" style="display: flex; flex-direction: column; align-items: center; min-width: 0"><span style="position: relative; display: block; width: 96px; height: 96px"><span class="face" style="width: 96px; height: 96px"><span class="fc" style="{{f.bg}}"></span></span><span aria-hidden="true" style="position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; border-radius: 50%; background: #4E2018; color: #FFFFFF; box-shadow: 0 0 0 2px #FFFFFF; display: {{f.c}}; align-items: center; justify-content: center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2.8"><path d="M5 12l4 4L19 6"></path></svg></span></span><span style="display: {{f.dl}}; margin-top: 8px; max-width: 100%; font-size: 15px; line-height: 20px; font-weight: 500; color: #2E1712; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.label}}</span></button></sc-for></div></div><a href="{{next}}" class="btn" aria-disabled="{{off}}" onClick="{{go}}" style="position: absolute; left: 20px; right: 20px; bottom: 34px; opacity: {{op}}">Weiter</a></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  // Einladen, step 1 (27 Nov, Hendrik: one code per person). Who the invite is for: a name, and if she is on the photos, her face.
+  // Faces = people on the photos who are not in the app yet and not invited. In the prototype's photos that is Karl (Opa) until a Sammlung is shared with him (p5fshared + p5fwho.karl, as on P5F-FA1);
+  // the unnamed faces of P5F-PM1 are second shots of family members (for merging) and the one unknown face is a market seller, so they stay out. The real app lists the frequent faces here.
+  // Tapping a face links it: a named face fills the name, an unnamed one puts the cursor into the field. Nobody on the photos: just type the name.
+  // Where the invite started: sessionStorage p5finvo {home, ctx, col}, written by Einladen on P5F-FA1, P5F-FA3 (ctx fam), P5-SE-altA, P5F-SH2 (ctx col).
+  // Next: Familie goes to P5F-IN1 (which Sammlungen), a Sammlung goes straight to P5F-IN2 (the code). The draft is p5finvc {id, name, face, ctx, col, home, code}.
+  __base() { return [
+    { id: 'karl', name: 'Karl', src: 'img/e221fbd52df325fab75237a15dcebc51.jpg', ar: '1000 / 747', w: '539.4%', l: '-266.1%', t: '-81.1%' }
+  ]; }
+  __inApp() { const o = {}; let who = null; try { who = JSON.parse(window.sessionStorage.getItem('p5fwho') || 'null'); } catch (e) {}
+    try { if (window.sessionStorage.getItem('p5fshared') === '1' && who && who.karl === true) o.karl = true; } catch (e) {} return o; }
+  __j(k) { try { return JSON.parse(window.sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  __ref() { try { return String(document.referrer || '').split('#')[0].split('?')[0].split('/').pop() || ''; } catch (e) { return ''; } }
+  __code() { const a = 'ACDEFHJKLMNPRTUVWXY34679'; let s = ''; for (let i = 0; i < 6; i++) s += a.charAt(Math.floor(Math.random() * a.length)); return s; }
+  __faces() {
+    let db = this.__j('p5fppl'); if (!db || typeof db !== 'object') db = {}; const ed = db.ed && typeof db.ed === 'object' ? db.ed : {}; const into = db.into && typeof db.into === 'object' ? db.into : {};
+    const list = this.__j('p5finvp'); const taken = {}; if (Array.isArray(list)) list.forEach(function (p) { if (p && p.face && p.face.id) taken[p.face.id] = true; });
+    const inApp = this.__inApp();
+    const all = this.__base().filter(function (p) { return !into[p.id] && !taken[p.id] && !inApp[p.id]; }).map(function (p) { const e = ed[p.id]; return e && e.name ? Object.assign({}, p, { name: String(e.name) }) : p; });
+    return all.filter(function (p) { return !!p.name; }).concat(all.filter(function (p) { return !p.name; }));
+  }
+  constructor(props) { super(props);
+    const ref = this.__ref(); let d = null;
+    if (ref === 'P5F-IN1.dc.html' || ref === 'P5F-IN2.dc.html') { d = this.__j('p5finvc'); if (!d || typeof d !== 'object') d = null; }
+    if (!d) { let o = this.__j('p5finvo'); if (!o || typeof o !== 'object' || !o.home) o = { home: 'P5F-FA1.dc.html', ctx: 'fam' };
+      d = { id: 'i' + Date.now().toString(36), name: '', face: null, ctx: o.ctx === 'col' ? 'col' : 'fam', col: o.col || '', home: o.home, code: this.__code() }; }
+    this.state = { d: d, name: String(d.name || ''), face: d.face && d.face.id ? d.face.id : '' };
+  }
+  __focus() { setTimeout(function () { try { const el = document.getElementById('invname'); if (el) el.focus(); } catch (e) {} }, 30); }
+  __tap(p) { const st = this.state; const faces = this.__faces();
+    const named = function (id) { const f = faces.filter(function (x) { return x.id === id; })[0]; return f && f.name ? f.name : ''; };
+    if (st.face === p.id) { this.setState({ face: '', name: p.name && st.name === p.name ? '' : st.name }); return; }
+    let name = st.name; if (p.name) name = p.name; else if (st.face && named(st.face) && st.name === named(st.face)) name = '';
+    this.setState({ face: p.id, name: name }); if (!p.name) this.__focus(); }
+  renderVals() {
+    const self = this; const st = this.state; const ok = !!st.name.trim();
+    const faces = this.__faces();
+    return {
+      back: st.d.home, name: st.name, op: ok ? '1' : '0.35', off: ok ? 'false' : 'true',
+      next: st.d.ctx === 'fam' ? 'P5F-IN1.dc.html' : 'P5F-IN2.dc.html',
+      onName: function (e) { self.setState({ name: String((e && e.target && e.target.value) || '').replace(/\s+/g, ' ').replace(/^\s/, '') }); },
+      faces: faces.map(function (p) { const on = st.face === p.id; return {
+        on: on ? 'true' : 'false', c: on ? 'flex' : 'none', dl: p.name ? 'block' : 'none', label: p.name, aria: p.name || 'Gesicht ohne Namen',
+        bg: 'width: ' + p.w + '; left: ' + p.l + '; top: ' + p.t + '; aspect-ratio: ' + p.ar + '; background-image: url(' + p.src + ')',
+        tap: function () { self.__tap(p); } }; }),
+      go: function (e) { const cur = self.state; const n = cur.name.trim();
+        if (!n) { if (e && e.preventDefault) e.preventDefault(); return; }
+        const f = self.__faces().filter(function (x) { return x.id === cur.face; })[0];
+        const d = Object.assign({}, cur.d, { name: n, face: f ? { id: f.id, src: f.src, ar: f.ar, w: f.w, l: f.l, t: f.t } : null });
+        try { window.sessionStorage.setItem('p5finvc', JSON.stringify(d)); } catch (x) {} }
+    };
+  }
+}
+</script>
+</body>
+</html>

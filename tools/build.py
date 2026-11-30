@@ -75,14 +75,14 @@ def main():
     # as they are in the repo (with their images), so taps that worked keep working
     kept, todo = {}, []
     for b in boards:
-        todo += ANY.findall(open(os.path.join(raw, "project", b)).read())
+        todo += [CFG.get("alias", {}).get(x, x) for x in ANY.findall(open(os.path.join(raw, "project", b)).read())]
     while todo:
         t = todo.pop()
         old = os.path.join(REPO, t)
         if t in boards or t in kept or t in CFG.get("exclude", []) or not os.path.exists(old):
             continue
         kept[t] = open(old).read()
-        todo += ANY.findall(kept[t])
+        todo += [CFG.get("alias", {}).get(x, x) for x in ANY.findall(kept[t])]
     img_dir = os.path.join(REPO, "img")
     kept_img = {}
     for t, body in kept.items():
@@ -90,6 +90,21 @@ def main():
             if os.path.exists(os.path.join(img_dir, name)):
                 kept_img[name] = open(os.path.join(img_dir, name), "rb").read()
     live = set(boards) | set(kept)
+    alias = CFG.get("alias", {})  # old screen -> the screen that replaced it on the canvas
+
+    def realias(html):
+        return ANY.sub(lambda m: alias.get(m.group(1), m.group(1)), html)
+
+    # feed variants an interviewer switches between: each one opens the variant chosen last
+    # (sessionStorage p5chvar, written by the title tap on the feed boards)
+    group = CFG.get("variant_group", [])
+
+    def variant(name, html):
+        if name not in group:
+            return html
+        js = ('<script>try{var v=sessionStorage.getItem("p5chvar");if(v&&v!=="%s"&&%s.indexOf(v)>=0)'
+              'location.replace(v)}catch(e){}</script>\n' % (name, json.dumps(group)))
+        return html.replace("<head>", "<head>\n" + js, 1)
 
     def unlink(html):  # a link to a screen that is not in the prototype becomes a dead tap, not a 404
         return LINK.sub(lambda m: m.group(0) if m.group(1) in live else 'data-off="%s"' % m.group(1), html)
@@ -133,9 +148,9 @@ def main():
             s = s[:j] + root.replace("height: 844px", "height: var(--h, 844px)") + s[k:]
         else:
             print("WARN %s: root is not 844px tall, left at its own size" % b)
-        open(os.path.join(REPO, os.path.basename(b)), "w").write(unlink(s))
+        open(os.path.join(REPO, os.path.basename(b)), "w").write(variant(b, unlink(realias(s))))
     for t, body in kept.items():
-        open(os.path.join(REPO, t), "w").write(unlink(body))
+        open(os.path.join(REPO, t), "w").write(unlink(realias(body)))
     if kept:
         print("KEPT (no longer on the canvas, still linked): " + " ".join(sorted(kept)))
 

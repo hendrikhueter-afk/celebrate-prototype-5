@@ -64,12 +64,18 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
 .chev{width:18px;height:18px;margin-left:-8px;color:#7A6259}
 .tg{width:56px;height:56px;display:flex;align-items:center;justify-content:flex-end;flex-shrink:0}
 .ck{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#FFFFFF;transition:background 160ms ease-out}
-.pp{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;align-items:center;height:36px;padding:0 2px;border-radius:18px;background:rgba(0,0,0,0.65)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.bs{animation:up 220ms cubic-bezier(0.2,0.8,0.2,1) both}.scrim{animation:fade 180ms ease-out both}
+@media (prefers-reduced-motion: reduce){.bs,.scrim{animation:none}}
+.pp{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;align-items:center;height:32px}
 .pp::after{content:'';position:absolute;inset:-6px}
 .pf{display:block;flex-shrink:0;position:relative;width:32px;height:32px}
-.pfi{display:block;position:relative;overflow:hidden;box-sizing:border-box;width:32px;height:32px;border-radius:50%;border:2px solid #FFFFFF;background:#E2D9D6}
-.pfb{position:absolute;right:-2px;bottom:-2px;z-index:1;width:14px;height:14px;border-radius:50%;background:#4E2018;color:#FFFFFF;box-shadow:0 0 0 1.5px #FFFFFF;display:flex;align-items:center;justify-content:center}
 .pf+.pf{margin-left:-6px}
+.pfi{display:block;position:relative;overflow:hidden;box-sizing:border-box;width:32px;height:32px;border-radius:50%;border:2px solid #FFFFFF;background:#E2D9D6;box-shadow:0 1px 4px rgba(0,0,0,0.28)}
+.pfi img{position:absolute;height:auto;max-width:none;display:block}
+.pfb{position:absolute;right:-2px;bottom:-2px;z-index:1;width:14px;height:14px;border-radius:50%;background:#4E2018;color:#FFFFFF;box-shadow:0 0 0 1.5px #FFFFFF;display:flex;align-items:center;justify-content:center}
+.pfm{display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;box-sizing:border-box;width:32px;height:32px;margin-left:-6px;border-radius:50%;border:2px solid #FFFFFF;background:#4E2018;box-shadow:0 1px 4px rgba(0,0,0,0.28);font-size:13px;font-weight:500;color:#FFFFFF}
 .fl{position:absolute;z-index:3;transform:translateX(-50%);display:flex;align-items:center;height:40px;border-radius:20px;background:#FFFFFF;color:#2E1712;box-shadow:0 2px 6px rgba(0,0,0,0.18);white-space:nowrap}
 .fl:hover{color:#2E1712}
 .fln{display:block;height:40px;line-height:40px;max-width:160px;overflow:hidden;text-overflow:ellipsis;padding:0 0 0 16px;font-size:16px;font-weight:500;color:#2E1712}
@@ -80,10 +86,6 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
 .plr{display:flex;align-items:center;height:48px;padding:0 18px;font-size:16px;color:#2E1712}
 .pdn{position:absolute;z-index:3;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;height:44px;padding:0 20px;border-radius:22px;background:rgba(0,0,0,0.65);color:#FFFFFF;font-size:16px;font-weight:500}
 .pdn:hover{color:#FFFFFF}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.bs{animation:up 220ms cubic-bezier(0.2,0.8,0.2,1) both}.scrim{animation:fade 180ms ease-out both}
-@media (prefers-reduced-motion: reduce){.bs,.scrim{animation:none}}
 </style>
 </helmet>
 <div style="width: 390px; height: var(--h, 844px); box-sizing: border-box; background: #FFFFFF; color: #2E1712; font-family: 'Rubik', system-ui, sans-serif; position: relative; overflow: hidden">
@@ -96,11 +98,11 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
 <div class="scroll" style="position: absolute; left: 0; right: 0; top: 100px; bottom: 84px; overflow-y: auto">
 <div style="position: relative; width: 390px; height: 430px">
 <img src="{{photo}}" alt="" style="display: block; width: 390px; height: 430px; object-fit: cover; object-position: {{pos}}">
-<sc-if value="{{showPill}}" hint-placeholder-val="{{ true }}"><a href="#" onClick="{{openLabels}}" aria-label="{{pillLabel}}" class="pp"><sc-for list="{{faces}}" as="f" hint-placeholder-count="2"><span class="pf"><span class="pfi"><img src="{{f.src}}" alt="" class="fc" style="width: {{f.w}}; left: {{f.l}}; top: {{f.t}}"></span><sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><span class="pfb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 10px; height: 10px; stroke-width: 3"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span></sc-if></span></sc-for></a></sc-if>
-<sc-if value="{{labelling}}" hint-placeholder-val="{{ false }}">
-<sc-for list="{{faces}}" as="f" hint-placeholder-count="2"><sc-if value="{{f.named}}" hint-placeholder-val="{{ true }}"><span class="fl" style="left: {{f.x}}; top: {{f.y}}"><a href="#" onClick="{{f.ask}}" class="fln">{{f.name}}</a><a href="#" onClick="{{f.clear}}" aria-label="{{f.rm}}" class="flx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></a></span></sc-if><sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{f.ask}}" aria-label="Name hinzufügen" class="fl flp" style="left: {{f.x}}; top: {{f.y}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></a></sc-if></sc-for>
-<sc-if value="{{picking}}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{closeList}}" aria-label="Schließen" class="pbk"></a><div role="listbox" aria-label="Wer ist das?" class="pl" style="left: {{listX}}; top: {{listY}}"><sc-for list="{{choices}}" as="c" hint-placeholder-count="4"><a href="#" onClick="{{c.pick}}" role="option" class="plr">{{c.name}}</a></sc-for></div></sc-if>
-<a href="#" onClick="{{closeLabels}}" class="pdn">Fertig</a>
+<sc-if value="{{ppShow}}" hint-placeholder-val="{{ true }}"><a href="#" onClick="{{ppOpen}}" aria-label="{{ppAria}}" class="pp"><sc-for list="{{ppFaces}}" as="f" hint-placeholder-count="2"><span class="pf"><span class="pfi"><img src="{{f.src}}" alt="" style="width: {{f.w}}; left: {{f.l}}; top: {{f.t}}"></span><sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><span class="pfb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 10px; height: 10px; stroke-width: 3"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span></sc-if></span></sc-for><sc-if value="{{ppMore}}" hint-placeholder-val="{{ false }}"><span class="pfm">{{ppMoreN}}</span></sc-if></a></sc-if>
+<sc-if value="{{ppLab}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ppLabels}}" as="f" hint-placeholder-count="2"><sc-if value="{{f.named}}" hint-placeholder-val="{{ true }}"><span class="fl" style="left: {{f.x}}; top: {{f.y}}"><a href="#" onClick="{{f.ask}}" class="fln">{{f.name}}</a><a href="#" onClick="{{f.clear}}" aria-label="{{f.rm}}" class="flx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></a></span></sc-if><sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{f.ask}}" aria-label="Name hinzufügen" class="fl flp" style="left: {{f.x}}; top: {{f.y}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></a></sc-if></sc-for>
+<sc-if value="{{ppPick}}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{ppCloseList}}" aria-label="Schließen" class="pbk"></a><div role="listbox" aria-label="Wer ist das?" class="pl" style="left: {{ppListX}}; top: {{ppListY}}"><sc-for list="{{ppChoices}}" as="c" hint-placeholder-count="4"><a href="#" onClick="{{c.pick}}" role="option" class="plr">{{c.name}}</a></sc-for></div></sc-if>
+<a href="#" onClick="{{ppClose}}" class="pdn">Fertig</a>
 </sc-if>
 </div>
 <div class="acts">
@@ -135,9 +137,9 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
 <div class="row"><a href="P5-buecher.dc.html#familie" class="ro"><span class="th"><img src="img/02b9920f3dd7286c0fd992980b55502f.jpg" alt="" class="ph" style="object-position: 50% 35%"></span><span class="rn">Unsere Familie 2026</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></a><a href="#" role="checkbox" aria-checked="{{arF}}" aria-label="Foto in Unsere Familie 2026" onClick="{{tapF}}" class="tg"><span class="ck" style="background: {{bgF}}; box-shadow: inset 0 0 0 1.5px {{rgF}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2.4; display: {{ckF}}"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></a></div></div></sc-if>
 
 <sc-if value="{{sheetC}}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{closeSheet}}" aria-label="Schließen" class="scrim"></a><div role="dialog" aria-label="Sammlungen" class="bs"><span class="grab"></span><div class="bsh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><rect x="3" y="8" width="18" height="12.5" rx="3"></rect><path d="M6 5.2h12"></path><path d="M8.5 2.6h7"></path></svg><h2 class="bst">Sammlungen</h2></div>
-<div class="row"><a href="P5F-SH1.dc.html" class="ro"><span class="th"><img src="img/62c95a789594ee7ca512fe8877eed8e0.jpg" alt="" class="ph" style="object-position: 50% 35%"></span><span class="rn">Hanne</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></a><a href="#" role="checkbox" aria-checked="{{arHanne}}" aria-label="Foto in der Sammlung Hanne" onClick="{{tapHanne}}" class="tg"><span class="ck" style="background: {{bgHanne}}; box-shadow: inset 0 0 0 1.5px {{rgHanne}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2.4; display: {{ckHanne}}"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></a></div>
-<div class="row"><a href="P5-sammlungen.dc.html" class="ro"><span class="th"><img src="img/21667a67aaaf063cbed76be758bf836a.jpg" alt="" class="ph" style="object-position: 50% 35%"></span><span class="rn">Unsere Familie</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></a><a href="#" role="checkbox" aria-checked="{{arFamilie}}" aria-label="Foto in der Sammlung Unsere Familie" onClick="{{tapFamilie}}" class="tg"><span class="ck" style="background: {{bgFamilie}}; box-shadow: inset 0 0 0 1.5px {{rgFamilie}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2.4; display: {{ckFamilie}}"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></a></div>
-<div class="row"><a href="P5-sammlungen.dc.html" class="ro"><span class="th"><img src="img/0a3ee17bd3a5fd5f7da8b952cd0575e9.jpg" alt="" class="ph" style="object-position: 50% 35%"></span><span class="rn">Dänemark 2026</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></a><a href="#" role="checkbox" aria-checked="{{arDaenemark}}" aria-label="Foto in der Sammlung Dänemark 2026" onClick="{{tapDaenemark}}" class="tg"><span class="ck" style="background: {{bgDaenemark}}; box-shadow: inset 0 0 0 1.5px {{rgDaenemark}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2.4; display: {{ckDaenemark}}"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></a></div>
+<div class="row"><a href="P5F-SH1.dc.html" class="ro"><span class="th"><img src="img/62c95a789594ee7ca512fe8877eed8e0.jpg" alt="" class="ph" style="object-position: 50% 35%"></span><span class="rn">Hanne</span><span role="img" aria-label="Geteilt" style="display: {{shHanne}}; flex-shrink: 0; margin-left: -8px; color: #7A6259"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><circle cx="17" cy="9" r="2.8"></circle><path d="M16 14.2a5.5 5.5 0 0 1 6 5.8"></path></svg></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></a><a href="#" role="checkbox" aria-checked="{{arHanne}}" aria-label="Foto in der Sammlung Hanne" onClick="{{tapHanne}}" class="tg"><span class="ck" style="background: {{bgHanne}}; box-shadow: inset 0 0 0 1.5px {{rgHanne}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2.4; display: {{ckHanne}}"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></a></div>
+<div class="row"><a href="P5-sammlungen.dc.html" class="ro"><span class="th"><img src="img/21667a67aaaf063cbed76be758bf836a.jpg" alt="" class="ph" style="object-position: 50% 35%"></span><span class="rn">Unsere Familie</span><span role="img" aria-label="Geteilt" style="display: block; flex-shrink: 0; margin-left: -8px; color: #7A6259"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><circle cx="17" cy="9" r="2.8"></circle><path d="M16 14.2a5.5 5.5 0 0 1 6 5.8"></path></svg></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></a><a href="#" role="checkbox" aria-checked="{{arFamilie}}" aria-label="Foto in der Sammlung Unsere Familie" onClick="{{tapFamilie}}" class="tg"><span class="ck" style="background: {{bgFamilie}}; box-shadow: inset 0 0 0 1.5px {{rgFamilie}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2.4; display: {{ckFamilie}}"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></a></div>
+<div class="row"><a href="P5-sammlungen.dc.html" class="ro"><span class="th"><img src="img/0a3ee17bd3a5fd5f7da8b952cd0575e9.jpg" alt="" class="ph" style="object-position: 50% 35%"></span><span class="rn">Dänemark 2026</span><span role="img" aria-label="Geteilt" style="display: block; flex-shrink: 0; margin-left: -8px; color: #7A6259"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><circle cx="17" cy="9" r="2.8"></circle><path d="M16 14.2a5.5 5.5 0 0 1 6 5.8"></path></svg></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></a><a href="#" role="checkbox" aria-checked="{{arDaenemark}}" aria-label="Foto in der Sammlung Dänemark 2026" onClick="{{tapDaenemark}}" class="tg"><span class="ck" style="background: {{bgDaenemark}}; box-shadow: inset 0 0 0 1.5px {{rgDaenemark}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2.4; display: {{ckDaenemark}}"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></a></div>
 <div class="row"><a href="P5-sammlungen.dc.html" class="ro"><span class="th"><img src="img/9f8ac47fc93a6aaa1c39f72464370b8c.jpg" alt="" class="ph" style="object-position: 50% 35%"></span><span class="rn">Theo</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"></path></svg></a><a href="#" role="checkbox" aria-checked="{{arTheo}}" aria-label="Foto in der Sammlung Theo" onClick="{{tapTheo}}" class="tg"><span class="ck" style="background: {{bgTheo}}; box-shadow: inset 0 0 0 1.5px {{rgTheo}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px; stroke-width: 2.4; display: {{ckTheo}}"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></a></div></div></sc-if>
 </div>
 </x-dc>
@@ -229,20 +231,6 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
     dl: !P.master && P.by !== 'johanna', // download icon: false on your own photo, true on someone else's
     sheet: null                 // sheet open on load: null, 'h' = hearts (P5F-SO12), 'd' = delete
   }; }
-  // PEOPLE ON THE PHOTO, as in Celebrate Memories: a dark pill bottom left with the face crops, no names. A tap opens naming on the photo.
-  // Per face: k = key, name = who it is at the start, crop of the face from this photo (w, l, t as for img.fc), x / y = where its name label sits on the 390 x 430 photo.
-  // Only the master photo has faces so far; a photo without an entry shows no pill.
-  __faces() { if (!this.__hash().master) return []; return [
-    { k: 'a', name: 'Hanne', w: '664%', l: '-274%', t: '-152%', x: '190px', y: '122px' },
-    { k: 'b', name: 'Lukas', w: '448%', l: '-100%', t: '-242%', x: '131px', y: '272px' }
-  ]; }
-  // Names the list offers for a face.
-  __family() { return ['Hanne', 'Theo', 'Lukas', 'Johanna']; }
-  // Names changed on this phone: p5fppl[photo key][face key] = name, or '' for a name taken off.
-  __ppl() { const o = (this.__get('p5fppl') || {})[this.__cfg().key]; return o && typeof o === 'object' ? o : {}; }
-  __name(e, k, n) { if (e && e.preventDefault) e.preventDefault(); const all = Object.assign({}, this.__get('p5fppl') || {}); const key = this.__cfg().key; const cur = Object.assign({}, all[key] || {}); cur[k] = n; all[key] = cur; this.__set('p5fppl', all); this.setState({ ppl: cur, pick: null }); }
-  __ui(e, o) { if (e && e.preventDefault) e.preventDefault(); this.setState(o); }
-
   // Everyone else who gave a heart (this phone's own heart is added as g.me). Keys must match the sc-if rows in the heart sheet. Other photos start with none.
   __givers() { if (!this.__hash().master) return {}; const hr = this.__get('p5fheartR') || {}; return { rosi: hr.zoo !== false, karl: true, lukas: true }; }
 
@@ -256,7 +244,6 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
   __read() {
     const C = this.__cfg(); const h = this.__get(C.myHeart) || {}; const b = (this.__get('v3bk') || {})[C.bookKey];
     const r = { heart: C.myHeartOn ? h[C.key] !== false : h[C.key] === true, givers: this.__givers(), coms: this.__coms(), book: b && typeof b === 'object' ? !!(b.h || b.f) : C.bookOn };
-    r.ppl = this.__ppl();
     r.bk = C.master ? { h: false, f: false } : this.__bk(C.id); r.cols = C.master ? {} : this.__cols(C.id, C.by);
     try { const d = JSON.parse(window.sessionStorage.getItem('p5fdel') || '[]'); r.del = Array.isArray(d) ? d.map(String) : []; } catch (e) { r.del = []; }
     return r;
@@ -266,14 +253,14 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
     super(props);
     const back = this.__back();
     this.__redirect();
-    this.state = Object.assign({ back: back, sheet: this.__cfg().sheet, typed: false, saved: false, label: false, pick: null }, this.__read());
+    this.state = Object.assign({ back: back, sheet: this.__cfg().sheet, typed: false, saved: false }, this.__read());
   }
   componentDidMount() {
     const self = this;
     try {
-      window.addEventListener('pageshow', function (e) { if (e && e.persisted) self.setState(Object.assign({ label: false, pick: null }, self.__read())); });
+      window.addEventListener('pageshow', function (e) { if (e && e.persisted) self.setState(self.__read()); });
       // Another photo opened on this same board: show it from the top, with a fresh comment field.
-      window.addEventListener('hashchange', function () { self.__redirect(); const f = document.getElementById('p5fcomfield'); if (f) f.value = ''; const sc = document.querySelector('.scroll'); if (sc) sc.scrollTop = 0; self.setState(Object.assign({ sheet: null, typed: false, saved: false, label: false, pick: null }, self.__read())); });
+      window.addEventListener('hashchange', function () { self.__redirect(); const f = document.getElementById('p5fcomfield'); if (f) f.value = ''; const sc = document.querySelector('.scroll'); if (sc) sc.scrollTop = 0; self.setState(Object.assign({ sheet: null, typed: false, saved: false }, self.__read())); });
     } catch (e) {}
   }
   __heart(e) { if (e && e.preventDefault) e.preventDefault(); const C = this.__cfg(); const h = Object.assign({}, this.__get(C.myHeart) || {}); h[C.key] = !this.state.heart; this.__set(C.myHeart, h); this.setState({ heart: h[C.key] }); }
@@ -296,7 +283,34 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
   // The small grid under the comments (same photos on every photo): it leaves out the shown photo and deleted photos.
   __bottom() { return ['img/98fccb1d8e37b56ffd1e5d0234735f67.jpg', 'img/6b2140ddddd76bc9781ad8cc613f578d.jpg', 'img/02b9920f3dd7286c0fd992980b55502f.jpg', 'img/62c95a789594ee7ca512fe8877eed8e0.jpg', 'img/417fecf471f141550813f39c83c3b812.jpg']; }
   __tg(v, on, k, fn) { v['ar' + k] = on ? 'true' : 'false'; v['bg' + k] = on ? '#4E2018' : 'transparent'; v['rg' + k] = on ? '#4E2018' : '#C9BFBA'; v['ck' + k] = on ? 'block' : 'none'; v['tap' + k] = fn; }
-  renderVals() {
+  // PEOPLE ON THE PHOTO, as in Celebrate Memories. The same block sits on every photo view (P5F-SO1, SO2, SO3, SO4, SO9, SO10, SO11, SO12).
+  // Bottom left of the photo: the face crops as small circles, no names and no background (Hendrik, 25 Nov); a face without a name carries a plus. A tap opens naming on the photo:
+  // a name label at each face (x takes the name off, a tap on the name or the plus opens the list of family names), "Fertig" ends it.
+  // __ppData: photo blob id -> faces, each [name at the start, crop width %, crop left %, crop top % (the face inside the photo), label x, label y on the 390 x 430 photo].
+  // Names changed on this phone: sessionStorage p5fppl[photo id][face index] = name, '' = taken off. A photo without an entry shows no pill.
+  __ppData() { return {"1e0c53175055327593230e0f7824130d.jpg":[["Lukas",725,-226,-394,148,231],["Hanne",634,-249,-166,184,128]],"1ea585f1d21895a82535fcb168fc4865.jpg":[["Hanne",958,-262,-323,94,252],["Lukas",738,-212,-167,111,204],["Theo",1113,-570,-341,228,250],["Johanna",951,-594,-187,297,172]],"21667a67aaaf063cbed76be758bf836a.jpg":[["Hanne",603,-155,-411,132,281],["Lukas",571,-325,-304,256,227],["Theo",735,-508,-210,296,117]],"25e1363891f310898b63c4aa634283cf.jpg":[["Theo",916,-369,-478,178,200],["Hanne",690,-390,-415,249,292],["Johanna",687,-414,-335,264,246]],"e03b67894975be13f1772284f97ce0bc.jpg":[["Theo",375,-72,-169,127,267],["Lukas",286,-124,-65,238,208],["Hanne",391,-228,-184,277,271]],"7c35610e627ae69f8306df6df3c13068.jpg":[["Hanne",1165,-545,-529,199,232],["Johanna",821,-422,-262,224,186],["Lukas",491,-374,-88,334,140]],"7d3a724d514cbce289825c4830aeb100.jpg":[["Johanna",802,-165,-149,105,115],["Theo",732,-397,-428,238,274]],"469cf00c4ef38a38f51f18526f03bfb2.jpg":[["Johanna",826,-227,-160,108,178],["Hanne",1103,-592,-378,250,249]],"03d7c0bfa1844716e6aa6b7f0b91ae88.jpg":[["Lukas",168,-37,-52,203,289]],"a81f932c4ea08ed8e2caa47595436a7c.jpg":[["Hanne",1578,-426,-562,90,243],["Karl",1196,-662,-176,259,132]],"4ca52b1792f5a9ca998eb279a729da04.jpg":[["Johanna",225,-55,-79,181,247],["Hanne",316,-141,-228,235,326]],"62c95a789594ee7ca512fe8877eed8e0.jpg":[["Hanne",127,-9,-27,182,315]],"2814e746cdfd2675d2433d1d21793142.jpg":[["Hanne",681,-266,-364,181,218]],"47d2c818065b47cc3accc1351f4b3b9d.jpg":[["Hanne",441,-131,-247,160,255]],"f644eaf9563383dce442a25b6fea2d78.jpg":[["Hanne",401,-157,-187,202,231]],"210d489e1180fd7ef533c8619ace8f67.jpg":[["Hanne",619,-229,-204,167,276],["Karl",519,-255,-83,246,194]],"6e5678ac7a1dcd87114525bf72848dd5.jpg":[["Johanna",1332,-868,-292,304,170]],"cc648fd311d75c953d000bc6b9554c85.jpg":[["Lukas",430,-109,-41,108,177],["Hanne",529,-339,-136,320,249]],"087137a6ae65685393b1a313680bfc46.jpg":[["Hanne",123,-14,-32,203,326]],"bf54839138157ac13314876dccff0df4.jpg":[["Hanne",1334,-278,-547,82,280]],"619a65fded7f4fb26e11e276c50b9b36.jpg":[["",1664,-313,-466,56,197],["Johanna",351,-116,-58,168,244],["Hanne",405,-218,-102,277,290]],"c416fc18921824977951ebb05b894278.jpg":[["Hanne",442,-155,-226,181,249],["Johanna",361,-221,-39,293,109]],"98fccb1d8e37b56ffd1e5d0234735f67.jpg":[["Hanne",499,-186,-147,168,275],["Rosi",444,-233,-73,262,213]],"b132d2bcf24d52224f224c5d23a42915.jpg":[["Johanna",601,-143,-61,92,147],["Hanne",700,-401,-162,278,210]],"417fecf471f141550813f39c83c3b812.jpg":[["Lukas",500,-85,-116,89,239],["Hanne",768,-305,-261,199,285]],"02b9920f3dd7286c0fd992980b55502f.jpg":[["Hanne",397,-166,-78,215,245]],"0198420cf724a83777188ea30db88c18.jpg":[["Johanna",872,-280,-473,148,224],["Theo",469,-312,-207,302,218]],"c6339f713bbb622dc0897e4601f6e67b.jpg":[["Theo",569,-286,-310,230,246]],"36ae6b410ba2c900c129785a2c3a1ee4.jpg":[["Johanna",219,-29,-70,142,249],["Hanne",344,-130,-213,204,309],["Lukas",344,-197,-71,281,148]],"501ac46f8866bccff28d1ec8b87ea6bc.jpg":[["Lukas",257,-45,-76,144,220],["Hanne",305,-98,-191,189,326],["Johanna",227,-92,-58,243,266]],"e221fbd52df325fab75237a15dcebc51.jpg":[["Rosi",706,-137,-172,97,217],["Karl",952,-529,-207,294,184]],"a1a21bc808bfb5d9034f3fc9c43f90de.jpg":[["Lukas",516,-202,-265,190,244],["Hanne",752,-408,-481,237,290]],"1626a03281a37f42864447591e36fe4c.jpg":[["Hanne",253,-95,-102,223,260]],"6b59577f644a855e466f4318c596cb2a.jpg":[["Lukas",665,-132,-158,83,242],["Hanne",1039,-382,-256,165,196],["Johanna",739,-491,-201,334,230]],"8d767c5fe7327022ef91e4bdfc5f6293.jpg":[["Lukas",1379,-736,-363,235,194]],"dbc2ec4df22b2ac206b1a7536e1073fc.jpg":[["Hanne",429,-205,-282,232,304]],"2ff90518f825a8801dd79c5e168a18a5.jpg":[["Hanne",753,-288,-490,175,269],["Johanna",680,-419,-357,269,223]],"823e5facdd3de1dd5c2d1f16f2be6cef.jpg":[["Hanne",355,-141,-209,210,294]],"59b28f62cf337f5a499c77ffe55695f9.jpg":[["Hanne",358,-98,-222,161,305]],"dcd1d3cda28160728720444f3b855a17.jpg":[["Hanne",454,-120,-154,123,312]],"ea909026b962e05c014114d1403503b9.jpg":[["Hanne",680,-175,-265,98,304],["Lukas",589,-269,-116,219,204]],"6b2140ddddd76bc9781ad8cc613f578d.jpg":[["Hanne",458,-174,-104,187,245]],"0a3ee17bd3a5fd5f7da8b952cd0575e9.jpg":[["Lukas",313,-78,-22,143,205],["Hanne",409,-131,-154,163,326]]}; }
+  __ppFamily() { return ['Hanne', 'Theo', 'Lukas', 'Johanna', 'Rosi', 'Karl']; }
+  __ppId(s) { const m = /[a-f0-9]{32}/.exec(String(s || '')); return m ? m[0] : ''; }
+  __ppGet() { try { const v = JSON.parse(window.sessionStorage.getItem('p5fppl') || 'null'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+  __ppUi(e, id, o) { if (e && e.preventDefault) e.preventDefault(); this.setState({ pp: Object.assign({ id: id, lab: false, pick: null }, o) }); }
+  __ppName(e, id, k, n) { const all = this.__ppGet(); const cur = Object.assign({}, all[id] && typeof all[id] === 'object' ? all[id] : {}); cur[k] = n; all[id] = cur; try { window.sessionStorage.setItem('p5fppl', JSON.stringify(all)); } catch (x) {} this.__ppUi(e, id, { lab: true }); }
+  __rv1() {
+    const self = this; const v = this.__rv0() || {}; const src = v.photo || ''; const id = this.__ppId(src);
+    const st = this.state && this.state.pp && this.state.pp.id === id ? this.state.pp : { lab: false, pick: null };
+    const saved = this.__ppGet()[id] || {};
+    const faces = (this.__ppData()[id] || []).map(function (f, i) { const k = String(i); const n = typeof saved[k] === 'string' ? saved[k] : f[0];
+      return { k: k, src: src, name: n, named: !!n, open: !n, w: f[1] + '%', l: f[2] + '%', t: f[3] + '%', px: f[4], py: f[5], x: f[4] + 'px', y: f[5] + 'px', rm: 'Name entfernen: ' + n,
+        ask: function (e) { self.__ppUi(e, id, { lab: true, pick: k }); }, clear: function (e) { self.__ppName(e, id, k, ''); } }; });
+    const cur = faces.filter(function (f) { return f.k === st.pick; })[0];
+    const on = faces.filter(function (f) { return f.named; }).map(function (f) { return f.name; });
+    const choices = this.__ppFamily().filter(function (n) { return !faces.some(function (f) { return f.k !== st.pick && f.name === n; }); }).map(function (n) { return { name: n, pick: function (e) { self.__ppName(e, id, st.pick, n); } }; });
+    return Object.assign(v, { ppFaces: faces.slice(0, 3), ppMore: faces.length > 3, ppMoreN: '+' + (faces.length - 3), ppLabels: faces,
+      ppShow: faces.length > 0 && !st.lab, ppLab: faces.length > 0 && !!st.lab, ppPick: !!st.lab && !!cur, ppChoices: choices,
+      ppAria: on.length ? 'Auf dem Foto: ' + on.join(', ') : 'Namen hinzufügen',
+      ppListX: cur ? Math.min(158, Math.max(12, cur.px - 110)) + 'px' : '0px', ppListY: cur ? (cur.py > 250 ? cur.py - 8 - choices.length * 48 : cur.py + 48) + 'px' : '0px',
+      ppOpen: function (e) { self.__ppUi(e, id, { lab: true }); }, ppClose: function (e) { self.__ppUi(e, id, {}); }, ppCloseList: function (e) { self.__ppUi(e, id, { lab: true }); } });
+  }
+  __rv0() {
     const self = this; const C = this.__cfg(); const on = this.state.heart; const sh = this.state.sheet;
     const g = Object.assign({}, this.state.givers, { me: on });
     const count = Object.keys(g).filter(function (k) { return g[k]; }).length;
@@ -305,16 +319,7 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
     const inBook = C.master ? this.state.book : !!(bk.h || bk.f);
     const inCol = C.master || !!(cols.hanne || cols.familie || cols.daenemark || cols.theo);
     const del = this.state.del || []; const bot = {}; this.__bottom().forEach(function (s) { const id = self.__id(s); bot['x' + id.slice(0, 8)] = id !== C.id && del.indexOf(id) < 0; });
-    const ppl = this.state.ppl || {}; const lab = !!this.state.label; const pick = this.state.pick; const photoSrc = C.master ? this.__master() : P.src;
-    const faces = this.__faces().map(function (f) { const n = typeof ppl[f.k] === 'string' ? ppl[f.k] : f.name; return { src: photoSrc, w: f.w, l: f.l, t: f.t, x: f.x, y: f.y, k: f.k, name: n, named: !!n, open: !n, rm: 'Name entfernen: ' + n,
-      ask: function (e) { self.__ui(e, { pick: f.k }); }, clear: function (e) { self.__name(e, f.k, ''); } }; });
-    const cur = faces.filter(function (f) { return f.k === pick; })[0]; const names = faces.filter(function (f) { return f.named; }).map(function (f) { return f.name; });
-    const v = { back: this.state.back,
-      faces: faces, showPill: faces.length > 0 && !lab, labelling: faces.length > 0 && lab, picking: lab && !!cur,
-      pillLabel: names.length ? 'Auf dem Foto: ' + names.join(', ') : 'Namen hinzufügen',
-      listX: cur ? 'clamp(12px, calc(' + cur.x + ' - 110px), 158px)' : '0px', listY: cur ? 'calc(' + cur.y + ' + 48px)' : '0px',
-      choices: this.__family().filter(function (n) { return !faces.some(function (f) { return f.k !== pick && f.name === n; }); }).map(function (n) { return { name: n, pick: function (e) { self.__name(e, pick, n); } }; }),
-      openLabels: function (e) { self.__ui(e, { label: true, pick: null }); }, closeLabels: function (e) { self.__ui(e, { label: false, pick: null }); }, closeList: function (e) { self.__ui(e, { pick: null }); }, on: bot, photo: C.master ? this.__master() : P.src, pos: C.master ? '42% 36%' : P.pos, date: C.master ? '15. November' : P.date, up: up, seed: C.master,
+    const v = { back: this.state.back, on: bot, photo: C.master ? this.__master() : P.src, pos: C.master ? '42% 36%' : P.pos, date: C.master ? '15. November' : P.date, up: up, seed: C.master,
       delLine: 'Es bleibt auf ' + up.phone + ' Handy.',
       hOn: on ? 'true' : 'false', hCol: on ? '#4E2018' : '#2E1712', hFill: on ? '#4E2018' : 'none',
       g: g, count: String(count), hasCount: count > 0,
@@ -335,6 +340,9 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
     [['Hanne', 'hanne'], ['Familie', 'familie'], ['Daenemark', 'daenemark'], ['Theo', 'theo']].forEach(function (q) { self.__tg(v, !!cols[q[1]], q[0], function (e) { self.__tapCol(q[1], e); }); });
     return v;
   }
+
+  // 25 Nov: a shared Sammlung carries the people sign after its name; Hanne only once she is shared (p5fshared, as on the Sammlungen tab)
+  renderVals() { const v = this.__rv1(); let on = false; try { on = window.sessionStorage.getItem('p5fshared') === '1'; } catch (e) {} v.shHanne = on ? 'block' : 'none'; return v; }
 }</script>
 </body>
 </html>
