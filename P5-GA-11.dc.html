@@ -112,7 +112,7 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
   __givers() { return { rosi: true, karl: true, lukas: false }; } // same givers as Lukas' photo in the Sammlung Hanne (P5F-SO9); lukas false: he does not heart his own photo
 
   // Back: where the user came from (own key, so the sheets P5F-SO10/SO11 and the heart board never become the back target). Default: the Feed.
-  __back() { try { const r = String(document.referrer || '').split('#')[0].split('?')[0].split('/').pop() || ''; if (/\.dc\.html$/.test(r) && !/^(P5-GA-11|P5F-SO(10|11|12))\.dc\.html$/.test(r)) { window.sessionStorage.setItem('v3back:P5-GA-11.dc.html', r); } const s = window.sessionStorage.getItem('v3back:P5-GA-11.dc.html'); if (s) return s; } catch (e) {} return 'P5-CH-A1h.dc.html'; }
+  __back() { try { const r = String(document.referrer || '').split('#')[0].split('?')[0].split('/').pop() || ''; if (/\.dc\.html$/.test(r) && !/^(P5-GA-11|P5F-SO(10|11|12))\.dc\.html$/.test(r)) { window.sessionStorage.setItem('v3back:P5-GA-11.dc.html', r); } const s = window.sessionStorage.getItem('v3back:P5-GA-11.dc.html'); if (s) return s; } catch (e) {} return 'P5-CH-A1f.dc.html'; }
   // The shown photo's blob id goes into p5fdel on Löschen.
   __shown() { return 'img/469cf00c4ef38a38f51f18526f03bfb2.jpg'; }
   // Löschen: the photo leaves every grid (sessionStorage p5fdel, a list of blob ids), then the link goes back.

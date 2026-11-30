@@ -138,7 +138,7 @@ img.fc{position:absolute;height:auto;max-width:none;display:block}
   __givers() { const hr = this.__get('p5fheartR') || {}; const p0 = this.__p() === '0'; return { rosi: p0 && hr.zoo !== false, karl: p0, lukas: p0 }; }
 
   // Back: where the user came from, under this board's own key. Default: the Feed.
-  __back() { try { const r = String(document.referrer || '').split('#')[0].split('?')[0].split('/').pop() || ''; if (/\.dc\.html$/.test(r) && r !== 'P5-GA-09.dc.html') { window.sessionStorage.setItem('v3back:P5-GA-09.dc.html', r); } const s = window.sessionStorage.getItem('v3back:P5-GA-09.dc.html'); if (s) return s; } catch (e) {} return 'P5-CH-A1h.dc.html'; }
+  __back() { try { const r = String(document.referrer || '').split('#')[0].split('?')[0].split('/').pop() || ''; if (/\.dc\.html$/.test(r) && r !== 'P5-GA-09.dc.html') { window.sessionStorage.setItem('v3back:P5-GA-09.dc.html', r); } const s = window.sessionStorage.getItem('v3back:P5-GA-09.dc.html'); if (s) return s; } catch (e) {} return 'P5-CH-A1f.dc.html'; }
   // The shown photo's blob id goes into p5fdel on Löschen.
   __shown() { return (this.__photos()[this.__p()] || this.__photos()['0']).photo; }
   // Löschen: the photo leaves every grid (sessionStorage p5fdel, a list of blob ids), then the link goes back.
