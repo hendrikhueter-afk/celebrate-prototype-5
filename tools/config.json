@@ -35,14 +35,17 @@
     "P5F-GA6.dc.html",
     "P5F-GA7.dc.html",
     "P5F-SH5.dc.html",
-    "P5F-NS2.dc.html"
+    "P5F-NS2.dc.html",
+    "P5-CH-A1h.dc.html",
+    "P5-CH-O3b.dc.html",
+    "P5-CH-O4.dc.html"
   ],
   "alias": {
     "V3-LM2-G1-6g3a.dc.html": "P5-CH-A1f.dc.html",
     "V3-LM2-G7-0rz3.dc.html": "P5-CH-A1f.dc.html"
   },
   "variant_group": [
-    "P5-CH-A1h.dc.html",
+    "P5-CH-O5.dc.html",
     "P5-CH-A1f.dc.html"
   ]
 }

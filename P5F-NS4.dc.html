@@ -19,7 +19,7 @@
 <style>
 img{filter:saturate(1.1) brightness(1.12) contrast(1.05)}
 body{margin:0;background:#FFFFFF}
-a{color:#2E1712;text-decoration:none}a:hover{color:#2E1712}
+a{color:#2E1712;text-decoration:none}a:hover{color:#2E1712}a[data-chat]:hover{color:#4E2018}
 .scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
 .ic{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;flex-shrink:0}
 .ph{display:block;width:100%;height:100%;object-fit:cover}
@@ -50,7 +50,7 @@ a{color:#2E1712;text-decoration:none}a:hover{color:#2E1712}
 <sc-if value="{{sFiltered}}" hint-placeholder-val="{{ false }}"><div style="margin: 0 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; flex-shrink: 0"><sc-for list="{{hits}}" as="t" hint-placeholder-count="3"><a href="{{t.href}}" style="display: block; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #E8E5E3"><img src="img/{{t.id}}" alt="" class="ph" style="object-position: {{t.pos}}"></a></sc-for></div></sc-if>
 </div>
 <sc-if value="{{sClosed}}" hint-placeholder-val="{{ true }}"><sc-if value="{{filled}}" hint-placeholder-val="{{ true }}"><a href="P5F-SH4.dc.html" class="btn" style="position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 8; padding: 0 28px; white-space: nowrap; box-shadow: 0 10px 24px rgba(78,32,24,0.32)">Sammlung erstellen</a></sc-if><sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><a href="P5-picker.dc.html" aria-label="Fotos hinzufügen" class="btn" style="position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); z-index: 8; padding: 0 24px 0 18px; white-space: nowrap; box-shadow: 0 10px 24px rgba(78,32,24,0.32)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px; stroke-width: 2.4"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>Fotos hinzufügen</a></sc-if></sc-if>
-</div>
+<a href="P5A-1.dc.html" aria-label="Mom-Assistant öffnen" data-chat style="position: absolute; right: 16px; bottom: 34px; z-index: 9; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.72); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); border: 1px solid rgba(255,255,255,0.75); box-sizing: border-box; color: #4E2018; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 32px rgba(46,23,18,0.16), 0 2px 6px rgba(46,23,18,0.06)"><svg viewBox="0 0 24 24" aria-hidden="true" style="width: 26px; height: 26px; stroke: currentColor; fill: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block"><path d="M12 3.5l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"></path><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"></path></svg></a></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
