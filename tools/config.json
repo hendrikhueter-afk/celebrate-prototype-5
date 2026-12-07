@@ -41,11 +41,10 @@
     "P5-CH-O4.dc.html"
   ],
   "alias": {
-    "V3-LM2-G1-6g3a.dc.html": "P5-CH-A1f.dc.html",
-    "V3-LM2-G7-0rz3.dc.html": "P5-CH-A1f.dc.html"
-  },
-  "variant_group": [
-    "P5-CH-O5.dc.html",
-    "P5-CH-A1f.dc.html"
-  ]
+    "V3-LM2-G1-6g3a.dc.html": "P5-CH-O5.dc.html",
+    "V3-LM2-G7-0rz3.dc.html": "P5-CH-O5.dc.html",
+    "P5-CH-A1f.dc.html": "P5-CH-O5.dc.html",
+    "V3-LM2-G5-td7g.dc.html": "V3-LM2-G5-td7g-h.dc.html",
+    "V3-LM2-G1F-c6rm.dc.html": "V3-LM2-G1F-c6rm-h.dc.html"
+  }
 }
